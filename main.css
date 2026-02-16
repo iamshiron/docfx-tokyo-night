@@ -1,0 +1,624 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;400;700&display=swap');
+
+/* Scrollbar Styling */
+body,
+main {
+    --sb-track-color: #1a1b26 !important;
+    --sb-thumb-color: #7dcfff !important;
+    --sb-size: 8px !important;
+}
+
+::-webkit-scrollbar {
+    width: var(--sb-size) !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sb-track-color) !important;
+    border-radius: 8px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb-color) !important;
+    border-radius: 8px !important;
+
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    body {
+        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color) !important;
+    }
+}
+
+main {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border: none !important;
+}
+
+:root {
+    --bs-font-sans-serif: 'Roboto', sans-serif;
+    --bs-border-radius: 6px;
+
+    /* Custom Variables */
+    --border-radius-button: 40px;
+
+    /* TOKYO NIGHT LIGHT PALETTE (Default/Light Mode) */
+    --tokyo-light-bg: #e6e7ed;
+    --tokyo-light-fg: #343b58;
+    --tokyo-light-red: #8c4351;
+    --tokyo-light-yellow: #8f5e15;
+    --tokyo-light-green: #33635c;
+    --tokyo-light-blue: #2959aa;
+    --tokyo-light-magenta: #5a3e8e;
+    --tokyo-light-cyan: #0f4b6e;
+
+    /* Internal mappings */
+    --material-yellow-light: #f0e2c5;
+    --material-yellow-dark: var(--tokyo-light-yellow);
+
+    --material-blue-light: #dbe4f0;
+    --material-blue-dark: var(--tokyo-light-blue);
+
+    --material-red-light: #ead8db;
+    --material-red-dark: var(--tokyo-light-red);
+
+    /* Shadows */
+    --card-box-shadow: 0 4px 6px -1px rgba(52, 59, 88, 0.1), 0 2px 4px -1px rgba(52, 59, 88, 0.06);
+
+    /* Alert Specifics - Light Mode */
+    --material-warning-header: rgba(143, 94, 21, 0.15);
+    --material-warning-background: #fdf6e3;
+    --material-warning-background-dark: #422006;
+
+    --material-info-header: rgba(41, 89, 170, 0.15);
+    --material-info-background: #eef2f7;
+    --material-info-background-dark: #1e1b4b;
+
+    --material-danger-header: rgba(140, 67, 81, 0.15);
+    --material-danger-background: #f9f2f3;
+    --material-danger-background-dark: #450a0a;
+
+    /* Syntax Highlighting Vars (Light) */
+    --syntax-fg: var(--tokyo-light-fg);
+    --syntax-comment: #6c6e75;
+    --syntax-keyword: var(--tokyo-light-magenta);
+    --syntax-string: var(--tokyo-light-green);
+    --syntax-function: var(--tokyo-light-blue);
+    --syntax-constant: var(--tokyo-light-red);
+    --syntax-class: var(--tokyo-light-blue);
+}
+
+/* BOOTSTRAP 5.3 DARK MODE OVERRIDES - TOKYO NIGHT */
+[data-bs-theme='dark'] {
+    /* TOKYO NIGHT PALETTE CONSTANTS */
+    --tokyo-bg: #1a1b26;
+    /* Night */
+    --tokyo-storm: #24283b;
+    /* Storm */
+    --tokyo-fg: #a9b1d6;
+    /* Editor Foreground */
+    --tokyo-fg-bright: #c0caf5;
+    /* Terminal White */
+    --tokyo-comment: #565f89;
+    /* Comments */
+    --tokyo-black: #414868;
+    /* Terminal Black */
+
+    --tokyo-red: #f7768e;
+    --tokyo-orange: #ff9e64;
+    --tokyo-yellow: #e0af68;
+    --tokyo-green: #9ece6a;
+    --tokyo-cyan: #7dcfff;
+    --tokyo-blue: #7aa2f7;
+    --tokyo-magenta: #bb9af7;
+
+    /* Bootstrap Variable Overrides */
+    --bs-body-bg: var(--tokyo-bg);
+    --bs-body-bg-rgb: 26, 27, 38;
+
+    --bs-body-color: var(--tokyo-fg);
+    --bs-body-color-rgb: 169, 177, 214;
+
+    --bs-secondary-bg: var(--tokyo-storm);
+    /* Sidebars / Cards */
+    --bs-tertiary-bg: var(--tokyo-storm);
+    /* Navbar */
+
+    --bs-border-color: transparent;
+    --bs-border-color-translucent: rgba(65, 72, 104, 0.2);
+
+    /* Primary Accent -> Tokyo Blue */
+    --bs-primary: var(--tokyo-blue);
+    --bs-primary-rgb: 122, 162, 247;
+    --bs-primary-bg-subtle: #283457;
+    --bs-primary-border-subtle: #3d59a1;
+
+    --bs-link-color: var(--tokyo-cyan);
+    --bs-link-hover-color: var(--tokyo-blue);
+
+    --bs-code-color: var(--tokyo-magenta);
+
+    /* Dark Mode Shadows */
+    --card-box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+
+    /* Alert Colors - Dark Mode Remapping */
+    --material-blue-light: #c0caf5;
+    --material-blue-dark: var(--tokyo-blue);
+    --material-info-background-dark: #1e2030;
+    --material-info-header: rgba(122, 162, 247, 0.1);
+
+    --material-yellow-light: #e0af68;
+    --material-yellow-dark: var(--tokyo-yellow);
+    --material-warning-background-dark: #29231e;
+    --material-warning-header: rgba(224, 175, 104, 0.1);
+
+    --material-red-light: #f7768e;
+    --material-red-dark: var(--tokyo-red);
+    --material-danger-background-dark: #2e1d24;
+    --material-danger-header: rgba(247, 118, 142, 0.1);
+
+    /* Syntax Highlighting Vars (Dark) */
+    --syntax-fg: var(--tokyo-fg);
+    --syntax-comment: var(--tokyo-comment);
+
+    /* Official Highlight.js Tokyo Night Mappings */
+    --syntax-keyword: var(--tokyo-magenta);
+    /* Keywords */
+    --syntax-builtin: #2ac3de;
+    /* Built-in types (Cyan) */
+    --syntax-string: var(--tokyo-green);
+    /* Strings */
+    --syntax-function: var(--tokyo-blue);
+    /* Functions */
+    --syntax-constant: var(--tokyo-orange);
+    /* Numbers/Constants */
+    --syntax-class: var(--tokyo-blue);
+    /* Titles/Classes */
+}
+
+/* --------------------------------------------------------- */
+/* TYPOGRAPHY & HIERARCHY                                    */
+/* --------------------------------------------------------- */
+
+/* H1: Main Title - Tokyo Cyan */
+h1 {
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--bs-primary);
+    margin-bottom: 1.5rem;
+}
+
+[data-bs-theme='dark'] h1 {
+    color: var(--tokyo-cyan);
+    /* Bright Cyan for title */
+}
+
+/* H2: Major Sections (Properties, Methods) - Tokyo Blue + Subtle Underline */
+h2 {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.8;
+    margin-top: 2.5rem;
+    /* More space above major sections */
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    /* Very subtle separator */
+}
+
+[data-bs-theme='dark'] h2 {
+    color: var(--tokyo-blue);
+    /* Strong Blue */
+    border-bottom: 1px solid rgba(122, 162, 247, 0.15);
+    /* Subtle blue tint line */
+}
+
+/* H3: Member Names (TickTime, IsRunning) - Tokyo Magenta/White */
+h3 {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.8;
+    margin-top: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+[data-bs-theme='dark'] h3 {
+    color: var(--tokyo-fg-bright);
+    /* Bright white/blueish for readability */
+}
+
+/* H4: Sub-sections - Tokyo Orange */
+h4,
+article h4 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+[data-bs-theme='dark'] h4,
+[data-bs-theme='dark'] article h4 {
+    color: var(--tokyo-orange);
+    /* Orange accent for sub-headers */
+}
+
+/* H5: Labels (Property Value, Returns, etc.) - The "Metadata" style */
+h5 {
+    color: var(--bs-primary) !important;
+    font-size: 0.75rem;
+    /* Smaller */
+    text-transform: uppercase;
+    /* Label style */
+    letter-spacing: 0.08em;
+    /* Spaced out */
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0;
+    opacity: 1;
+}
+
+[data-bs-theme='dark'] h5 {
+    color: var(--tokyo-comment);
+    /* Muted Blue-Grey */
+}
+
+/* H6: Lowest level */
+h6 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--bs-body-color);
+}
+
+/** IMAGES **/
+img {
+    border-radius: var(--bs-border-radius);
+    box-shadow: var(--card-box-shadow);
+    opacity: 1;
+}
+
+[data-bs-theme='dark'] img {
+    opacity: 0.9;
+}
+
+/** NAVBAR **/
+.navbar-brand>img {
+    box-shadow: none;
+    color: var(--bs-nav-link-color);
+}
+
+nav.navbar {
+    border: none !important;
+}
+
+[data-bs-theme='light'] nav.navbar {
+    background-color: #ffffff;
+}
+
+[data-bs-theme='dark'] nav.navbar {
+    background-color: var(--tokyo-storm) !important;
+}
+
+.navbar-nav>li>a {
+    border-radius: var(--border-radius-button);
+    transition: 200ms ease-in-out;
+}
+
+.navbar-nav a.nav-link:focus,
+.navbar-nav a.nav-link:hover {
+    background-color: rgba(122, 162, 247, 0.1);
+    color: var(--bs-primary) !important;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.show {
+    color: var(--bs-primary) !important;
+    font-weight: bold;
+}
+
+/** SEARCH AND FILTER **/
+input.form-control {
+    border-radius: var(--border-radius-button);
+    border: none;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme='dark'] input.form-control {
+    background-color: var(--tokyo-bg);
+    color: var(--tokyo-fg-bright);
+}
+
+[data-bs-theme='dark'] input.form-control:focus {
+    border: none;
+    box-shadow: 0 0 0 2px var(--tokyo-blue);
+}
+
+form.filter {
+    margin: 0.3rem;
+}
+
+/** ALERTS **/
+.alert {
+    padding: 0;
+    border: none;
+    box-shadow: var(--card-box-shadow);
+    overflow: hidden;
+}
+
+.alert>p {
+    padding: 0.8rem 1rem;
+    margin: 0;
+}
+
+.alert>ul {
+    margin-bottom: 0;
+    padding: 5px 40px;
+}
+
+.alert>h5 {
+    padding: 0.5rem 1rem;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.03);
+    font-weight: bold;
+    text-transform: capitalize;
+    letter-spacing: normal;
+    /* Reset letter spacing for alert headers */
+    color: inherit;
+    font-size: 1rem;
+    text-transform: capitalize;
+    opacity: 1;
+}
+
+.alert-info {
+    color: var(--material-blue-dark);
+    background-color: var(--material-info-background);
+}
+
+[data-bs-theme='dark'] .alert-info {
+    color: var(--tokyo-blue);
+    background-color: var(--material-info-background-dark);
+}
+
+.alert-info>h5 {
+    background-color: var(--material-info-header);
+}
+
+.alert-warning {
+    color: var(--material-yellow-dark);
+    background-color: var(--material-warning-background);
+}
+
+[data-bs-theme='dark'] .alert-warning {
+    color: var(--tokyo-yellow);
+    background-color: var(--material-warning-background-dark);
+}
+
+.alert-warning>h5 {
+    background-color: var(--material-warning-header);
+}
+
+.alert-danger {
+    color: var(--material-red-dark);
+    background-color: var(--material-danger-background);
+}
+
+[data-bs-theme='dark'] .alert-danger {
+    color: var(--tokyo-red);
+    background-color: var(--material-danger-background-dark);
+}
+
+.alert-danger>h5 {
+    background-color: var(--material-danger-header);
+}
+
+/* --------------------------------------------------------- */
+/* SYNTAX HIGHLIGHTING (Official Highlight.js Tokyo Night)   */
+/* --------------------------------------------------------- */
+
+/* Inline Code */
+.codewrapper>pre {
+    padding: 0 !important;
+}
+
+code {
+    margin: 0 !important;
+
+    border-radius: 4px;
+    font-size: 0.875em;
+    border: none;
+    box-shadow: none;
+
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--syntax-keyword);
+}
+
+[data-bs-theme='dark'] code {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--syntax-builtin);
+    /* Cyan for inline types/builtins */
+}
+
+/* Code Blocks (Pre) */
+pre {
+    border-radius: var(--bs-border-radius);
+    border: none;
+    background-color: #f2f3f7;
+    color: var(--syntax-fg);
+    padding: 1rem;
+}
+
+[data-bs-theme='dark'] pre {
+    background-color: var(--tokyo-bg);
+    color: var(--tokyo-fg);
+}
+
+/* We use !important to override the DocFx bundled themes (vs.css/github.css).
+   These colors map 1:1 to the official Tokyo Night highlight.js CSS.
+*/
+
+/* Comments: #565f89 */
+.hljs-comment,
+.token.comment {
+    color: var(--syntax-comment) !important;
+    font-style: italic;
+}
+
+.hljs-quote,
+.token.quote {
+    color: var(--syntax-comment) !important;
+    font-style: italic;
+}
+
+/* Keywords: #bb9af7 (Magenta) */
+.hljs-keyword,
+.token.keyword,
+.hljs-selector-tag {
+    color: var(--syntax-keyword) !important;
+}
+
+/* Built-ins (int, double, void): #2ac3de (Cyan) */
+.hljs-built_in,
+.hljs-builtin-name {
+    color: var(--syntax-builtin) !important;
+}
+
+/* Variables: #a9b1d6 (Foreground) */
+.hljs-variable,
+.hljs-template-variable,
+.token.variable {
+    color: var(--syntax-fg) !important;
+}
+
+/* Strings: #9ece6a (Green) */
+.hljs-string,
+.token.string,
+.hljs-doctag {
+    color: var(--syntax-string) !important;
+}
+
+/* Functions/Titles: #7aa2f7 (Blue) */
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.token.function {
+    color: var(--syntax-function) !important;
+    font-weight: bold;
+}
+
+.hljs-title.class_,
+.hljs-class .hljs-title {
+    color: var(--syntax-class) !important;
+}
+
+/* Types/Symbols: #7dcfff (Cyan) or #7aa2f7 (Blue) - Official uses Blue for Class Titles */
+.hljs-type,
+.hljs-symbol {
+    color: var(--syntax-class) !important;
+}
+
+/* Numbers/Constants: #ff9e64 (Orange) */
+.hljs-number,
+.hljs-literal,
+.token.boolean,
+.token.number {
+    color: var(--syntax-constant) !important;
+}
+
+/* Tags/Attrs */
+.hljs-tag,
+.hljs-name {
+    color: var(--syntax-keyword) !important;
+}
+
+.hljs-attr {
+    color: var(--syntax-constant) !important;
+}
+
+.hljs-attribute {
+    color: var(--syntax-function) !important;
+}
+
+.hljs-regexp,
+.hljs-link {
+    color: var(--bs-link-color) !important;
+}
+
+/* --------------------------------------------------------- */
+/* LAYOUT & SIDEBAR HIERARCHY                                */
+/* --------------------------------------------------------- */
+
+/* Left Sidebar (.sidetoc) and Right Sidebar (.sideaffix) */
+
+.sidetoc,
+.sideaffix,
+nav.toc {
+    background-color: rgba(0, 0, 0, 0.03);
+    padding: 0.25rem;
+    border-bottom-right-radius: 10px;
+    border: none !important;
+    height: 100%;
+}
+
+.toc-offcanvas,
+.affix {
+    top: 60px !important;
+    border: none !important;
+}
+
+[data-bs-theme='dark'] .sidetoc,
+[data-bs-theme='dark'] .sideaffix,
+[data-bs-theme='dark'] nav.toc {
+    background-color: var(--tokyo-storm);
+    /* Distinct border for separation */
+    border: 1px solid var(--tokyo-black);
+    box-shadow: none;
+}
+
+/* Header "IN THIS ARTICLE" */
+.sideaffix h5 {
+    color: var(--bs-primary);
+    opacity: 1;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+[data-bs-theme='dark'] .sideaffix h5 {
+    color: var(--tokyo-cyan);
+    border-bottom-color: rgba(125, 207, 255, 0.2);
+}
+
+/* Sidebar Links */
+.sideaffix ul.nav li a {
+    color: var(--bs-body-color);
+    font-size: 0.9rem;
+    padding: 4px 0;
+    transition: color 0.15s;
+}
+
+[data-bs-theme='dark'] .sideaffix ul.nav li a {
+    color: var(--tokyo-fg);
+}
+
+.sideaffix ul.nav li a:hover,
+.sideaffix ul.nav li a.active {
+    color: var(--bs-primary);
+    text-decoration: none;
+}
+
+/* Ensure Search Box in TOC blends correctly */
+.toc-filter {
+    background-color: transparent;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+/* Article Container */
+article.content,
+.body-content {
+    background-color: transparent;
+}
